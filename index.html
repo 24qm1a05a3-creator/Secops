@@ -9,6 +9,17 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,1 30,8 30,24 16,31 2,24 2,8' fill='%23111211'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='16' fill='%23ed4134'%3EB%3C/text%3E%3C/svg%3E"
     />
+    <script>
+      // Restore SPA route redirected from public/404.html on GitHub Pages
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      }(window.location));
+    </script>
   </head>
   <body>
     <div id="root"></div>

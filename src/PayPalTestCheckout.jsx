@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Minus, ShieldCheck, ShoppingCart } from 'lucide-react';
+import { withBase } from './paths.js';
 
 const VERIFICATION_CODE = '122008';
 const PROMO_CODES = {
@@ -89,7 +90,7 @@ export default function PayPalTestCheckout({ cart, remove, complete, initialStep
     }
 
     scheduleTimer(() => {
-      const nextUrl = '/certifications?checkout=1&step=paypal-check';
+      const nextUrl = withBase('/certifications?checkout=1&step=paypal-check');
       const opened = window.open(nextUrl, '_blank');
       setIsRedirecting(false);
       if (!opened) setPopupBlockedUrl(nextUrl);
@@ -97,7 +98,7 @@ export default function PayPalTestCheckout({ cart, remove, complete, initialStep
   };
 
   const openCodeTab = () => {
-    window.open('/certifications?checkout=1&step=code', '_blank');
+    window.open(withBase('/certifications?checkout=1&step=code'), '_blank');
   };
 
   const verifyCode = event => {
@@ -128,7 +129,7 @@ export default function PayPalTestCheckout({ cart, remove, complete, initialStep
         setPaymentReceived(true);
         scheduleTimer(() => {
           onSubmit();
-          window.location.href = '/certifications?checkout=1&complete=1';
+          window.location.href = withBase('/certifications?checkout=1&complete=1');
         }, 1500);
         return;
       }
@@ -140,7 +141,7 @@ export default function PayPalTestCheckout({ cart, remove, complete, initialStep
 
   if (complete) {
     return <div className="academy-page">
-      <header className="academy-header"><a className="brand" href="/"><span className="mark">B</span><span>BLACK<span>OPS</span></span></a></header>
+      <header className="academy-header"><a className="brand" href={withBase('/')}><span className="mark">B</span><span>BLACK<span>OPS</span></span></a></header>
       <main className="checkout complete">
         <ShieldCheck size={46}/>
         <div className="section-label">[ PAYMENT RECEIVED ]</div>
@@ -183,7 +184,7 @@ export default function PayPalTestCheckout({ cart, remove, complete, initialStep
       <h2 id="payment-title">Check PayPal,<br/><em>then continue.</em></h2>
       <p>Complete your payment via PayPal using instant approval via verification code, then continue below.</p>
       <button className="primary demo-continue" type="button" onClick={openCodeTab}>Continue to code check <ArrowUpRight size={17}/></button>
-      <button className="verification-cancel" type="button" onClick={() => { window.history.replaceState(null, '', '/certifications?checkout=1'); setStep('details'); }}>Back to checkout</button>
+      <button className="verification-cancel" type="button" onClick={() => { window.history.replaceState(null, '', withBase('/certifications?checkout=1')); setStep('details'); }}>Back to checkout</button>
     </main>;
   }
 
@@ -199,13 +200,13 @@ export default function PayPalTestCheckout({ cart, remove, complete, initialStep
         {codeError && <span className="field-error" role="alert">{codeError}</span>}
         <button className="primary" type="submit" disabled={verificationCode.length !== 6}>Continue</button>
       </form>}
-      {!isVerifying && <button className="verification-cancel" type="button" onClick={() => { window.history.replaceState(null, '', '/certifications?checkout=1'); setStep('details'); }}>Cancel and return to checkout</button>}
+      {!isVerifying && <button className="verification-cancel" type="button" onClick={() => { window.history.replaceState(null, '', withBase('/certifications?checkout=1')); setStep('details'); }}>Cancel and return to checkout</button>}
     </main>;
   }
 
   return <div className="academy-page">
     <header className="academy-header">
-      <a className="brand" href="/"><span className="mark">B</span><span>BLACK<span>OPS</span></span></a>
+      <a className="brand" href={withBase('/')}><span className="mark">B</span><span>BLACK<span>OPS</span></span></a>
       <div className="checkout-secure"><ShieldCheck size={15}/> CHECKOUT</div>
     </header>
     <main className="checkout">

@@ -6,6 +6,7 @@ import './styles.css';
 import './radar.css';
 import './pricing.css';
 import { certificationCatalog } from './catalog.js';
+import { stripBase, withBase } from './paths.js';
 import './checkout.css';
 import './validation.css';
 import './processing.css';
@@ -156,7 +157,7 @@ function App({ onNavigate, onOpenPrivacy }) {
         <button onClick={() => scroll('services')}>Capabilities</button>
         <button onClick={() => scroll('method')}>Methodology</button>
         <button onClick={() => scroll('proof')}>Why BlackOps</button>
-        <a href="/certifications" onClick={event => { setMenu(false); handleSpaClick(event, onNavigate, '/certifications'); }}>Certifications</a>
+        <a href={withBase('/certifications')} onClick={event => { setMenu(false); handleSpaClick(event, onNavigate, '/certifications'); }}>Certifications</a>
         <button onClick={() => scroll('contact')}>Insights</button>
       </nav>
       <button className="nav-cta" onClick={() => scroll('contact')}>Start a conversation <ArrowUpRight size={15}/></button>
@@ -220,7 +221,7 @@ function App({ onNavigate, onOpenPrivacy }) {
       <div className="brand"><span className="mark">B</span><span>BLACK<span>OPS</span></span></div>
       <p>Independent offensive security for ambitious teams.</p>
       <div>
-        <a href="/certifications" onClick={event => handleSpaClick(event, onNavigate, '/certifications')}>Certifications</a>
+        <a href={withBase('/certifications')} onClick={event => handleSpaClick(event, onNavigate, '/certifications')}>Certifications</a>
         <button className="footer-link" type="button" onClick={onOpenPrivacy}>Privacy</button>
         <span>© {new Date().getFullYear()} BLACKOPS</span>
       </div>
@@ -355,10 +356,10 @@ function Certifications({ search, onNavigate, onOpenPrivacy }) {
 
   return <div className="academy-page">
     <header className="academy-header">
-      <a className="brand" href="/" onClick={event => handleSpaClick(event, onNavigate, '/')}><span className="mark">B</span><span>BLACK<span>OPS</span></span></a>
+      <a className="brand" href={withBase('/')} onClick={event => handleSpaClick(event, onNavigate, '/')}><span className="mark">B</span><span>BLACK<span>OPS</span></span></a>
       <nav>
-        <a href="/" onClick={event => handleSpaClick(event, onNavigate, '/')}>Security services</a>
-        <a className="active" href="/certifications" onClick={event => handleSpaClick(event, onNavigate, '/certifications')}>Certifications</a>
+        <a href={withBase('/')} onClick={event => handleSpaClick(event, onNavigate, '/')}>Security services</a>
+        <a className="active" href={withBase('/certifications')} onClick={event => handleSpaClick(event, onNavigate, '/certifications')}>Certifications</a>
       </nav>
       <button className="cart-button" onClick={() => setCartOpen(true)}><ShoppingCart size={16}/> Cart <b>{cart.length}</b></button>
     </header>
@@ -427,10 +428,10 @@ function Certifications({ search, onNavigate, onOpenPrivacy }) {
       <p>As an authorized partner, BlackOps helps learners access selected certifications at a preferred rate. All listed prices are in USD.</p>
     </section>
     <footer>
-      <a className="brand" href="/" onClick={event => handleSpaClick(event, onNavigate, '/')}><span className="mark">B</span><span>BLACK<span>OPS</span></span></a>
+      <a className="brand" href={withBase('/')} onClick={event => handleSpaClick(event, onNavigate, '/')}><span className="mark">B</span><span>BLACK<span>OPS</span></span></a>
       <p>Independent offensive security for ambitious teams.</p>
       <div>
-        <a href="/" onClick={event => handleSpaClick(event, onNavigate, '/')}>Security services</a>
+        <a href={withBase('/')} onClick={event => handleSpaClick(event, onNavigate, '/')}>Security services</a>
         <button className="footer-link" type="button" onClick={onOpenPrivacy}>Privacy</button>
         <span>© {new Date().getFullYear()} BLACKOPS</span>
       </div>
@@ -486,10 +487,10 @@ function NotFound({ onNavigate }) {
   return (
     <div className="academy-page">
       <header className="academy-header">
-        <a className="brand" href="/" onClick={event => handleSpaClick(event, onNavigate, '/')}><span className="mark">B</span><span>BLACK<span>OPS</span></span></a>
+        <a className="brand" href={withBase('/')} onClick={event => handleSpaClick(event, onNavigate, '/')}><span className="mark">B</span><span>BLACK<span>OPS</span></span></a>
         <nav>
-          <a href="/" onClick={event => handleSpaClick(event, onNavigate, '/')}>Security services</a>
-          <a href="/certifications" onClick={event => handleSpaClick(event, onNavigate, '/certifications')}>Certifications</a>
+          <a href={withBase('/')} onClick={event => handleSpaClick(event, onNavigate, '/')}>Security services</a>
+          <a href={withBase('/certifications')} onClick={event => handleSpaClick(event, onNavigate, '/certifications')}>Certifications</a>
         </nav>
       </header>
       <main className="not-found">
@@ -507,14 +508,14 @@ function NotFound({ onNavigate }) {
 
 function RouterRoot() {
   const [location, setLocation] = useState(() => ({
-    pathname: window.location.pathname,
+    pathname: stripBase(window.location.pathname),
     search: window.location.search,
   }));
   const [privacyOpen, setPrivacyOpen] = useState(false);
 
   useEffect(() => {
     const onPopState = () => {
-      setLocation({ pathname: window.location.pathname, search: window.location.search });
+      setLocation({ pathname: stripBase(window.location.pathname), search: window.location.search });
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -533,8 +534,8 @@ function RouterRoot() {
   }, [location]);
 
   const navigate = to => {
-    window.history.pushState(null, '', to);
-    setLocation({ pathname: window.location.pathname, search: window.location.search });
+    window.history.pushState(null, '', withBase(to));
+    setLocation({ pathname: stripBase(window.location.pathname), search: window.location.search });
     window.scrollTo(0, 0);
   };
 
